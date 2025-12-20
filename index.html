@@ -1,45 +1,51 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz App</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>महादेव भक्त प्रश्न संग्रह</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 
-<body>
-    <div class="main">
-        <div id="box">
-            <h2 id="quesBox">question</h2>
-            <div class="row">
+<body class="front-page">
 
-                <input class="options" id="option1" type="radio" value="a" name="option">
-                <label for="">option 1</label>
-            </div>
-            <div class="row">
+  <div class="front-box">
+    <div class="mahadev-icon">🕉️</div>
 
-                <input class="options" id="option2" type="radio" value="b" name="option">
-                <label for="">option 2</label>
-            </div>
-            <div class="row">
+    <h1 class="front-title">
+      महादेव भक्त<br>प्रश्न संग्रह
+    </h1>
 
-                <input class="options" id="option3" type="radio" value="c" name="option">
-                <label for="">option 3</label>
-            </div>
-            <div class="row">
+    <p class="front-subtitle">
+      भगवान शिव से जुड़े प्रश्नों के माध्यम से<br>
+      अपनी भक्ति और ज्ञान को परखें
+    </p>
 
-                <input class="options" id="option4" type="radio" value="d" name="option">
-                <label for="">option 4</label>
-            </div>
-            <button class="btn">Submit</button>
-
-        </div>
+    <div class="front-info">
+      <div id="questionCount">🔱 0 प्रश्न</div>
+      <div>📿 शिव ज्ञान</div>
+      <div>🏆 स्कोर अंत में</div>
     </div>
 
-    <script type="module" src="app.js"></script>
-    <script src="question.js"></script>
+    <button class="front-start-btn" onclick="startQuiz()">
+      Start Quiz
+    </button>
+
+    <p class="front-mantra">ॐ नमः शिवाय</p>
+  </div>
+
+  <script type="module">
+    import questions from "./question.js";
+
+    const countEl = document.getElementById("questionCount");
+    countEl.innerText = `🔱 ${questions.length} प्रश्न`;
+
+    function startQuiz() {
+      window.location.href = "quiz.html";
+    }
+
+    window.startQuiz = startQuiz;
+  </script>
 
 </body>
-
 </html>

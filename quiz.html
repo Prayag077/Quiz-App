@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>महादेव भक्त प्रश्न संग्रह | Quiz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="theme-toggle">🌙</div>
+
+  <div class="main">
+    <div id="box">
+      <div class="top">
+        <span id="progressText"></span>
+        <div class="progress">
+          <div id="progressBar"></div>
+        </div>
+      </div>
+
+      <h2 id="quesBox"></h2>
+
+      <p id="errorMsg">Please select an option</p>
+
+      <div class="optionsBox">
+        <label class="row">
+          <input class="options" type="radio" name="option" value="a" />
+          <span></span>
+        </label>
+        <label class="row">
+          <input class="options" type="radio" name="option" value="b" />
+          <span></span>
+        </label>
+        <label class="row">
+          <input class="options" type="radio" name="option" value="c" />
+          <span></span>
+        </label>
+        <label class="row">
+          <input class="options" type="radio" name="option" value="d" />
+          <span></span>
+        </label>
+      </div>
+
+      <div class="btns">
+        <button id="prevBtn">Previous</button>
+        <button id="nextBtn">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="selectSound" src="select.mp3"></audio>
+  <audio id="errorSound" src="error.mp3"></audio>
+  <audio id="finishSound" src="finish.mp3"></audio>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

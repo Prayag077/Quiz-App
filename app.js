@@ -1,70 +1,148 @@
 import questions from "./question.js";
 
 let idx = 0;
-let total = questions.length;
-let right = 0;
-let wrong = 0;
+const answers = [];
 
-const quesBox = document.querySelector("#quesBox");
-const optionsInput = document.querySelectorAll(".options");
-const btn = document.querySelector("button");
+const box = document.getElementById("box");
+const quesBox = document.getElementById("quesBox");
+const options = document.querySelectorAll(".options");
+const spans = document.querySelectorAll(".row span");
+const progressText = document.getElementById("progressText");
+const progressBar = document.getElementById("progressBar");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const errorMsg = document.getElementById("errorMsg");
 
-const loadQuestion = () => {
-    if (idx === total) {
-        return endQuiz();
-    }
+const selectSound = document.getElementById("selectSound");
+const errorSound = document.getElementById("errorSound");
+const finishSound = document.getElementById("finishSound");
 
-    reset();
+const themeToggle = document.querySelector(".theme-toggle");
 
-    const data = questions[idx];
-    quesBox.innerText = `${idx + 1}) ${data.que}`;
-    optionsInput[0].nextElementSibling.innerText = data.a;
-    optionsInput[1].nextElementSibling.innerText = data.b;
-    optionsInput[2].nextElementSibling.innerText = data.c;
-    optionsInput[3].nextElementSibling.innerText = data.d;
+
+function loadQuestion() {
+  const q = questions[idx];
+
+  quesBox.innerText = q.que;
+  spans[0].innerText = q.a;
+  spans[1].innerText = q.b;
+  spans[2].innerText = q.c;
+  spans[3].innerText = q.d;
+
+  // reset options
+  options.forEach(o => (o.checked = false));
+
+  // restore previous answer
+  if (answers[idx]) {
+    const selected = document.querySelector(
+      `input[name="option"][value="${answers[idx]}"]`
+    );
+    if (selected) selected.checked = true;
+  }
+
+  // progress
+  progressText.innerText = `Question ${idx + 1} of ${questions.length}`;
+  progressBar.style.width = `${((idx + 1) / questions.length) * 100}%`;
+
+  // UI reset
+  errorMsg.style.display = "none";
+  box.classList.remove("error", "shake");
+
+  prevBtn.disabled = idx === 0;
+  nextBtn.innerText = idx === questions.length - 1 ? "Submit" : "Next";
+}
+
+// OPTION SELECT
+options.forEach(opt => {
+  opt.addEventListener("change", () => {
+    answers[idx] = opt.value;
+
+    selectSound.currentTime = 0;
+    selectSound.play();
+
+    errorMsg.style.display = "none";
+    box.classList.remove("error");
+  });
+});
+
+// NEXT BUTTON
+nextBtn.onclick = () => {
+  if (!answers[idx]) {
+    errorMsg.style.display = "block";
+
+    errorSound.currentTime = 0;
+    errorSound.play();
+
+    box.classList.add("error", "shake");
+    setTimeout(() => box.classList.remove("shake"), 300);
+    return;
+  }
+
+  if (idx === questions.length - 1) {
+    finish();
+    return;
+  }
+
+  idx++;
+  loadQuestion();
 };
 
-const submitQuiz = () => {
-    const data = questions[idx];
-    const ans = getAnswer();
-
-    if (ans === undefined) {
-        alert("Please select an option!");
-        return;
-    }
-
-    if (ans === data.correct) {
-        right++;
-    } else {
-        wrong++;
-    }
-
-    idx++;
+// PREVIOUS BUTTON
+prevBtn.onclick = () => {
+  if (idx > 0) {
+    idx--;
     loadQuestion();
+  }
 };
 
-const getAnswer = () => {
-    let answer;
-    optionsInput.forEach((input) => {
-        if (input.checked) {
-            answer = input.value;
-        }
-    });
-    return answer;
+// FINISH QUIZ
+function finish() {
+  let score = 0;
+  answers.forEach((a, i) => {
+    if (a === questions[i].correct) score++;
+  });
+
+  if (finishSound) {
+    finishSound.currentTime = 0;
+    finishSound.play();
+  }
+
+  const percent = Math.round((score / questions.length) * 100);
+
+  let bhaktName = "🌱 साधक";
+  if (percent >= 40) bhaktName = "🔱 शिव भक्त";
+  if (percent >= 70) bhaktName = "🕉️ महाभक्त";
+
+  box.innerHTML = `
+    <h2>🎉 Quiz Completed</h2>
+    <p>You scored <b>${score}</b> / ${questions.length}</p>
+
+    <div class="bhakt-box">
+      <div class="bhakt-title">आप कितने बड़े भक्त हैं?</div>
+      <div class="bhakt-bar">
+        <div class="bhakt-fill" id="bhaktFill"></div>
+      </div>
+      <div class="bhakt-label">
+        ${bhaktName} (${percent}%)
+      </div>
+    </div>
+
+    <button onclick="location.reload()">Restart</button>
+  `;
+
+  // animate bar
+  setTimeout(() => {
+    document.getElementById("bhaktFill").style.width = percent + "%";
+  }, 200);
+}
+
+
+// THEME TOGGLE
+themeToggle.onclick = () => {
+  document.body.classList.toggle("light");
+  themeToggle.textContent =
+    document.body.classList.contains("light") ? "🌞" : "🌙";
 };
 
-const reset = () => {
-    optionsInput.forEach((input) => {
-        input.checked = false;
-    });
-};
-
-const endQuiz = () => {
-    document.querySelector("#box").innerHTML = `
-        <h3>Thank you for playing the quiz 🙏</h3>
-        <h2>${right} / ${total} correct</h2>
-    `;
-};
-
-btn.addEventListener("click", submitQuiz);
+// INIT
 loadQuestion();
