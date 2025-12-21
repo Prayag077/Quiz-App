@@ -130,7 +130,7 @@ function finish() {
       </div>
     </div>
 
-    <button onclick="location.reload()">Restart</button>
+    <button onclick="goToHome()">Restart</button>
   `;
 
   // animate bar
@@ -138,6 +138,11 @@ function finish() {
     document.getElementById("bhaktFill").style.width = percent + "%";
   }, 200);
 }
+
+
+window.goToHome = function () {
+  window.location.href = "index.html";
+};
 
 themeToggle.onclick = () => {
   document.body.classList.toggle("light");
