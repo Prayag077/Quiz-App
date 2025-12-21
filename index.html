@@ -35,17 +35,17 @@
   </div>
 
   <script type="module">
-    import questions from "./question.js";
+  const TOTAL_QUESTIONS = 15;
 
-    const countEl = document.getElementById("questionCount");
-    countEl.innerText = `🔱 ${questions.length} प्रश्न`;
+  const countEl = document.getElementById("questionCount");
+  countEl.innerText = `🔱 ${TOTAL_QUESTIONS} प्रश्न`;
 
-    function startQuiz() {
-      window.location.href = "quiz.html";
-    }
+  function startQuiz() {
+    window.location.href = "quiz.html";
+  }
 
-    window.startQuiz = startQuiz;
-  </script>
+  window.startQuiz = startQuiz;
+</script>
 
 </body>
 </html>

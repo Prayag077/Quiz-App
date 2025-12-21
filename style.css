@@ -213,7 +213,6 @@ button:disabled {
   75% { transform: translateX(-6px); }
   100% { transform: translateX(0); }
 }
-/
 @media (max-width: 480px) {
 
   .mahadev-icon {
@@ -285,4 +284,3 @@ body.light .bhakt-bar {
   font-size: 14px;
   opacity: 0.9;
 }
-

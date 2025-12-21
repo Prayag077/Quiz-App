@@ -1,4 +1,11 @@
-import questions from "./question.js";
+import ALL_QUESTIONS from "./questions500.js";
+
+function getRandomQuestions(total = 15) {
+  const shuffled = [...ALL_QUESTIONS].sort(() => 0.5 - Math.random());
+  return shuffled.slice(0, total);
+}
+
+const questions = getRandomQuestions(15);
 
 let idx = 0;
 const answers = [];
@@ -40,11 +47,9 @@ function loadQuestion() {
     if (selected) selected.checked = true;
   }
 
-  // progress
   progressText.innerText = `Question ${idx + 1} of ${questions.length}`;
   progressBar.style.width = `${((idx + 1) / questions.length) * 100}%`;
 
-  // UI reset
   errorMsg.style.display = "none";
   box.classList.remove("error", "shake");
 
@@ -65,7 +70,6 @@ options.forEach(opt => {
   });
 });
 
-// NEXT BUTTON
 nextBtn.onclick = () => {
   if (!answers[idx]) {
     errorMsg.style.display = "block";
@@ -87,7 +91,6 @@ nextBtn.onclick = () => {
   loadQuestion();
 };
 
-// PREVIOUS BUTTON
 prevBtn.onclick = () => {
   if (idx > 0) {
     idx--;
@@ -136,8 +139,6 @@ function finish() {
   }, 200);
 }
 
-
-// THEME TOGGLE
 themeToggle.onclick = () => {
   document.body.classList.toggle("light");
   themeToggle.textContent =
